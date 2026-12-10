@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: oosayhi-plus1-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    envVars:
+      - key: PAGE_ID
+        value: "100063899612488"
+      - key: POST_ID
+        value: "1610082284465077"
+      - key: TRIGGER
+        value: "+1"
+      - key: PAGE_ACCESS_TOKEN
+        sync: false
+      - key: VERIFY_TOKEN
+        sync: false
